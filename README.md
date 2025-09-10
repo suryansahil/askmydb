@@ -14,17 +14,17 @@ This project uses **LangChain** and **OpenAI GPT-4o** to convert natural languag
 ---
 
 ## 📁 Project Structure
-
 ```
 .
 ├── prompts/
 │   └── sql_prompt.txt       # Prompt template used by the LLM
-├── sql_generator.py         # Main code for generating SQL
-├── README.md                # This file
-├── schema_loader.py         # Load the schema of the attached database
-├── utils.py                # Parsing the error message
-├── main.py                # Driver File
-
+├── sql_generator.py         # Core SQL generation logic
+├── schema_loader.py         # Loads schema from the database
+├── utils.py                 # Helper functions (e.g., error parsing)
+├── main.py                  # FastAPI app entry point
+├── requirements.txt         # Project dependencies
+└── README.md                # Project documentation
+```
 ```
 
 ---
@@ -44,17 +44,27 @@ pip install -r requirements.txt
 
 ## 🔑 Setup
 
-1. **Set your OpenAI API key** (required for the LLM to work):
+1. **Set your OpenAI API key and database credentials**:
 
-```bash
-export OPENAI_API_KEY=your-api-key-here
-```
-
-Or create a `.env` file in the root directory:
-
+create a `.env` file in the project root:
 ```env
 OPENAI_API_KEY=your-api-key-here
+DB_HOST=
+DB_PORT=
+DB_NAME=
+DB_USER=
+DB_PASSWORD=
 ```
+
+## ⚡ Running the FastAPI Server
+Start the FastAPI app:
+```bash
+uvicorn main:app --reload
+```
+The API will be available at:  
+👉 [http://127.0.0.1:8000](http://127.0.0.1:8000)  
+Interactive API docs:  
+👉 [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
 ---
 
