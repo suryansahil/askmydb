@@ -21,6 +21,10 @@ This project uses **LangChain** and **OpenAI GPT-4o** to convert natural languag
 │   └── sql_prompt.txt       # Prompt template used by the LLM
 ├── sql_generator.py         # Main code for generating SQL
 ├── README.md                # This file
+├── schema_loader.py         # Load the schema of the attached database
+├── utils.py                # Parsing the error message
+├── main.py                # Driver File
+
 ```
 
 ---
@@ -33,7 +37,7 @@ This project uses **LangChain** and **OpenAI GPT-4o** to convert natural languag
 ### Install dependencies
 
 ```bash
-pip install openai langchain
+pip install -r requirements.txt
 ```
 
 ---

@@ -1,6 +1,6 @@
 fastapi
 uvicorn
 openai
-langchain
 psycopg2-binary
 python-dotenv
+langchain-openai
